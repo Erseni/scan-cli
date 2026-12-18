@@ -1,0 +1,17 @@
+name: erseni scan
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Erseni/scan-cli@main
+        with:
+          token: ${{ secrets.ERSENI_SCAN_TOKEN }}
+          url: https://example.com/
+          args: --baseline previous --on-missing-baseline warn --severity high

@@ -1,0 +1,16 @@
+variables:
+  ERSENI_SCAN_VERSION: "0.1.0"
+  ERSENI_SCAN_URL: ""
+  ERSENI_SCAN_ARGS: ""
+
+erseni-scan:
+  stage: test
+  image: node:24-alpine
+  script:
+    - set -eu
+    - if [ -n "$ERSENI_SCAN_URL" ]; then set -- --url "$ERSENI_SCAN_URL"; else set --; fi
+    - npx --yes "@erseni/scan@${ERSENI_SCAN_VERSION}" ci --format gitlab --output gl-code-quality-report.json "$@" $ERSENI_SCAN_ARGS
+  artifacts:
+    when: always
+    reports:
+      codequality: gl-code-quality-report.json

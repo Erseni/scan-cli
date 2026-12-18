@@ -1,0 +1,15 @@
+version: 2.1
+
+jobs:
+  erseni-scan:
+    docker:
+      - image: cimg/node:lts
+    steps:
+      - run:
+          name: erseni scan
+          command: npx --yes @erseni/scan@0.1.0 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+
+workflows:
+  scan:
+    jobs:
+      - erseni-scan

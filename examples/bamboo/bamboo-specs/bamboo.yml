@@ -1,0 +1,18 @@
+---
+version: 2
+plan:
+  project-key: WEB
+  key: SCAN
+  name: erseni scan
+stages:
+  - Scan:
+      jobs:
+        - Scan
+Scan:
+  docker:
+    image: node:24-alpine
+  tasks:
+    - script:
+        interpreter: SHELL
+        scripts:
+          - ERSENI_SCAN_TOKEN="${bamboo_erseni_scan_secret}" npx --yes @erseni/scan@0.1.0 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high

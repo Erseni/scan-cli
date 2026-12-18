@@ -1,0 +1,9 @@
+image: node:24
+
+pipelines:
+  branches:
+    main:
+      - step:
+          name: erseni scan
+          script:
+            - npx --yes @erseni/scan@0.1.0 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high

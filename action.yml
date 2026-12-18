@@ -1,0 +1,50 @@
+name: erseni scan
+description: Scan a deployed website with erseni scan and fail the job on new findings, a score below a minimum or both.
+author: Erseni
+branding:
+  icon: shield
+  color: blue
+inputs:
+  token:
+    description: API token of an erseni scan account on Pro, Agency or Business. Pass it from a secret.
+    required: true
+  url:
+    description: Address to scan, several separated by commas. Leave empty to take them from .erseni-scan.json.
+    required: false
+    default: ''
+  config:
+    description: Path of the configuration file
+    required: false
+    default: .erseni-scan.json
+  args:
+    description: Further options of erseni-scan ci, for example "--severity high --mode warn"
+    required: false
+    default: ''
+  version:
+    description: Version of @erseni/scan to run
+    required: false
+    default: '0.1.0'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+    - shell: bash
+      env:
+        ERSENI_SCAN_TOKEN: ${{ inputs.token }}
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_ARGS: ${{ inputs.args }}
+        INPUT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        options=(--format github)
+        if [ "$INPUT_CONFIG" != ".erseni-scan.json" ]; then
+          options+=(--config "$INPUT_CONFIG")
+        fi
+        if [ -n "$INPUT_URL" ]; then
+          options+=(--url "$INPUT_URL")
+        fi
+        read -r -a extra <<< "$INPUT_ARGS"
+        npx --yes "@erseni/scan@${INPUT_VERSION}" ci "${options[@]}" "${extra[@]}"

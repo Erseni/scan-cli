@@ -1,0 +1,16 @@
+pipeline {
+    agent {
+        docker { image 'node:24-alpine' }
+    }
+    environment {
+        ERSENI_SCAN_TOKEN = credentials('erseni-scan-token')
+        npm_config_cache = "${env.WORKSPACE}/.npm"
+    }
+    stages {
+        stage('erseni scan') {
+            steps {
+                sh 'npx --yes @erseni/scan@0.1.0 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high'
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "com.erseni/scan",
+    "title": "erseni scan",
+    "description": "Scan a website for security, privacy and accessibility, read each finding with its fix and compare scans.",
+    "websiteUrl": "https://scan.erseni.com/mcp-server",
+    "repository": {
+        "url": "https://github.com/Erseni/scan-cli",
+        "source": "github"
+    },
+    "version": "0.1.0",
+    "packages": [
+        {
+            "registryType": "npm",
+            "identifier": "@erseni/scan",
+            "version": "0.1.0",
+            "runtimeHint": "npx",
+            "transport": {
+                "type": "stdio"
+            },
+            "packageArguments": [
+                {
+                    "type": "positional",
+                    "value": "mcp"
+                }
+            ],
+            "environmentVariables": [
+                {
+                    "name": "ERSENI_SCAN_TOKEN",
+                    "description": "API token from the API tokens page of your erseni scan account (Pro, Agency or Business plan)",
+                    "isRequired": true,
+                    "isSecret": true
+                },
+                {
+                    "name": "ERSENI_SCAN_SERVER",
+                    "description": "erseni scan server URL",
+                    "isRequired": false,
+                    "default": "https://scan.erseni.com"
+                }
+            ]
+        }
+    ]
+}

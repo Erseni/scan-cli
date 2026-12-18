@@ -1,0 +1,41 @@
+{
+    "name": "@erseni/scan",
+    "version": "0.1.0",
+    "mcpName": "com.erseni/scan",
+    "description": "erseni scan for AI assistants and CI: scan a website for security, privacy and accessibility, read the findings with their fix, compare with the last scan and fail a pipeline on new findings.",
+    "license": "MIT",
+    "type": "module",
+    "bin": {
+        "erseni-scan": "bin/erseni-scan.js"
+    },
+    "files": [
+        "bin/",
+        "lib/",
+        "examples/",
+        "README.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "test": "node --test test/*.test.js"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Erseni/scan-cli.git"
+    },
+    "homepage": "https://scan.erseni.com/mcp-server",
+    "keywords": [
+        "mcp",
+        "security-headers",
+        "website-scanner",
+        "accessibility",
+        "ci",
+        "github-action",
+        "gitlab-ci"
+    ],
+    "publishConfig": {
+        "access": "public"
+    }
+}

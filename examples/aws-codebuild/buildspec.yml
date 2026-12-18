@@ -1,0 +1,13 @@
+version: 0.2
+
+env:
+  secrets-manager:
+    ERSENI_SCAN_TOKEN: erseni-scan:token
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+  build:
+    commands:
+      - npx --yes @erseni/scan@0.1.0 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high

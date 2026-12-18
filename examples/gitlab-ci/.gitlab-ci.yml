@@ -1,0 +1,9 @@
+include:
+  - remote: https://raw.githubusercontent.com/Erseni/scan-cli/main/gitlab/erseni-scan.gitlab-ci.yml
+
+stages:
+  - test
+
+variables:
+  ERSENI_SCAN_URL: https://example.com/
+  ERSENI_SCAN_ARGS: --baseline previous --on-missing-baseline warn --severity high
