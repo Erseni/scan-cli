@@ -15,6 +15,11 @@ test('server.json carries the version of package.json, so the MCP Registry gets 
     assert.deepEqual(serverJson.packages.map((entry) => [entry.identifier, entry.version]), [[packageJson.name, packageJson.version]]);
 });
 
+test('server.json keeps title and description within the 100 characters the MCP Registry accepts', () => {
+    assert.ok(serverJson.title.length <= 100, serverJson.title.length + ' characters: ' + serverJson.title);
+    assert.ok(serverJson.description.length <= 100, serverJson.description.length + ' characters: ' + serverJson.description);
+});
+
 test('the GitHub Action and the GitLab template run the released version by default', () => {
     assert.match(read('action.yml'), new RegExp("default: '" + packageJson.version.replaceAll('.', '\\.') + "'"));
     assert.match(read('gitlab/erseni-scan.gitlab-ci.yml'), new RegExp('ERSENI_SCAN_VERSION: "' + packageJson.version.replaceAll('.', '\\.') + '"'));
