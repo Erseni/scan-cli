@@ -1,6 +1,6 @@
 {
     "name": "@erseni/scan",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "mcpName": "com.erseni/scan",
     "description": "erseni scan for AI assistants and CI: scan a website for security, privacy and accessibility, read the findings with their fix, compare with the last scan and fail a pipeline on new findings.",
     "license": "MIT",

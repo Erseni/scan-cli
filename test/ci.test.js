@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { EXIT_CONFIG_ERROR, EXIT_FAILED, EXIT_PASSED, EXIT_SCAN_ERROR, runCi } from '../lib/ci.js';
 import { DEFAULTS } from '../lib/config.js';
 import { ScanApiError } from '../lib/client.js';
-import { run } from '../lib/main.js';
+import { HELP, run, startsMcpServer } from '../lib/main.js';
 import { FREE_TOKEN, FakeScan, PLAN_MESSAGE, PRO_TOKEN, report } from './support/fake-scan.js';
 
 const NEW_HIGH = { category: 'headers', check: 'content-security-policy', label: 'Content-Security-Policy', severity: 'high', codes: ['security.missing-header.content-security-policy'], previousVerdict: 'passed', currentVerdict: 'violated' };
@@ -306,4 +306,22 @@ test('a start answer without a scan token is a scan error and nothing is awaited
     assert.equal(outcome.exitCode, EXIT_SCAN_ERROR);
     assert.match(outcome.results[0].error, /started no scan for https:\/\/a\.example\//);
     assert.equal(waited, false);
+});
+
+test('without any argument the help appears in a terminal', async () => {
+    const stdout = sink();
+
+    const code = await run([], { stdin: { isTTY: true }, stdout: stdout });
+
+    assert.equal(code, 0);
+    assert.equal(stdout.text, HELP);
+});
+
+test('the MCP server starts on mcp, and without any argument only when stdin is not a terminal', () => {
+    assert.equal(startsMcpServer(['mcp'], { isTTY: true }), true);
+    assert.equal(startsMcpServer([], {}), true);
+    assert.equal(startsMcpServer([], { isTTY: true }), false);
+    for (const command of ['ci', 'help', 'version', '--help', 'deploy']) {
+        assert.equal(startsMcpServer([command], {}), false, command);
+    }
 });

@@ -7,7 +7,7 @@ jobs:
     steps:
       - run:
           name: erseni scan
-          command: npx --yes @erseni/scan@0.1.0 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+          command: npx --yes @erseni/scan@0.1.1 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 
 workflows:
   scan:

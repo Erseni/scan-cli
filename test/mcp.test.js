@@ -136,16 +136,32 @@ test('an overlong answer is cut and says so', () => {
     assert.equal(truncate('short'), 'short');
 });
 
-test('the binary speaks MCP over stdio', async () => {
-    const child = spawn(process.execPath, [new URL('../bin/erseni-scan.js', import.meta.url).pathname, 'mcp'], { env: { ...process.env, ERSENI_SCAN_TOKEN: '' }, stdio: ['pipe', 'pipe', 'pipe'] });
-    const answer = new Promise((resolveAnswer) => {
-        child.stdout.once('data', (chunk) => resolveAnswer(JSON.parse(chunk.toString('utf8'))));
+async function assertServesMcp(args) {
+    const child = spawn(process.execPath, [new URL('../bin/erseni-scan.js', import.meta.url).pathname, ...args], { env: { ...process.env, ERSENI_SCAN_TOKEN: '' }, stdio: ['pipe', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk) => {
+        stdout += chunk;
     });
-    child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 7, method: 'tools/list' }) + '\n');
+    child.stderr.on('data', (chunk) => {
+        stderr += chunk;
+    });
+    const exited = new Promise((resolveExit) => child.on('close', resolveExit));
+    child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' } } }) + '\n');
+    child.stdin.end(JSON.stringify({ jsonrpc: '2.0', id: 7, method: 'tools/list' }) + '\n');
+    const code = await exited;
 
-    const response = await answer;
-    child.kill();
+    assert.equal(code, 0, stderr);
+    assert.match(stdout, /^\{"jsonrpc"/);
+    const responses = stdout.trim().split('\n').map((line) => JSON.parse(line));
+    assert.equal(responses.find((response) => response.id === 1).result.serverInfo.name, 'erseni-scan');
+    assert.equal(responses.find((response) => response.id === 7).result.tools.length, 4);
+}
 
-    assert.equal(response.id, 7);
-    assert.equal(response.result.tools.length, 4);
+test('the binary speaks MCP over stdio', async () => {
+    await assertServesMcp(['mcp']);
+});
+
+test('the binary speaks MCP without any argument when stdin is a pipe, so npx @erseni/scan starts the server', async () => {
+    await assertServesMcp([]);
 });

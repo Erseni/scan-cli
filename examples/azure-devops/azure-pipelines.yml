@@ -8,7 +8,7 @@ steps:
   - task: UseNode@1
     inputs:
       version: '24.x'
-  - script: npx --yes @erseni/scan@0.1.0 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+  - script: npx --yes @erseni/scan@0.1.1 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
     displayName: erseni scan
     env:
       ERSENI_SCAN_TOKEN: $(ERSENI_SCAN_TOKEN)

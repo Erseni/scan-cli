@@ -10,4 +10,4 @@ phases:
       nodejs: 24
   build:
     commands:
-      - npx --yes @erseni/scan@0.1.0 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+      - npx --yes @erseni/scan@0.1.1 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
