@@ -3,7 +3,8 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { CONFIG_FILE, ConfigError, DEFAULTS, loadConfig } from '../lib/config.js';
+import { CONFIG_FILE, ConfigError, DEFAULT_TIMEOUT_SECONDS, DEFAULTS, loadConfig } from '../lib/config.js';
+import { HELP } from '../lib/main.js';
 
 function directoryWith(config) {
     const directory = mkdtempSync(join(tmpdir(), 'erseni-scan-config-'));
@@ -113,4 +114,10 @@ test('a valid category, locale and output from the file are taken', () => {
     assert.equal(config.output, 'report.json');
     assert.throws(() => loadConfig(['--url', 'https://a.example/', '--locale', 'fr-fr'], { cwd: directoryWith() }), ConfigError);
     assert.throws(() => loadConfig(['--url', 'https://a.example/', '--exclude-category', '1headers'], { cwd: directoryWith() }), ConfigError);
+});
+
+test('a check waits 45 minutes for a scan unless told otherwise', () => {
+    assert.equal(DEFAULT_TIMEOUT_SECONDS, 2700);
+    assert.equal(loadConfig(['--url', 'https://a.example/', '--min-score', '0'], { cwd: directoryWith() }).timeoutSeconds, 2700);
+    assert.match(HELP, /--timeout <seconds>\s+wait for each scan at most this long \(default 2700\)/);
 });

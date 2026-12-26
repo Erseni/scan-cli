@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 : "${ERSENI_SCAN_TOKEN:?Set ERSENI_SCAN_TOKEN from the secret store of your CI}"
-npx --yes @erseni/scan@0.1.1 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high

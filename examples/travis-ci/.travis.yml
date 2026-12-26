@@ -3,4 +3,4 @@ node_js:
   - 24
 install: skip
 script:
-  - npx --yes @erseni/scan@0.1.1 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+  - npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
