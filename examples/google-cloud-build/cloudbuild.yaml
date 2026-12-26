@@ -1,7 +1,7 @@
 steps:
   - name: node:24
     entrypoint: npx
-    args: ['--yes', '@erseni/scan@0.1.2', 'ci', '--url', 'https://example.com/', '--baseline', 'previous', '--on-missing-baseline', 'warn', '--severity', 'high']
+    args: ['--yes', '@erseni/scan@0.1.3', 'ci', '--url', 'https://example.com/', '--baseline', 'previous', '--on-missing-baseline', 'warn', '--severity', 'high']
     secretEnv: ['ERSENI_SCAN_TOKEN']
 
 availableSecrets:

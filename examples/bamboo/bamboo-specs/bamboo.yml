@@ -15,4 +15,4 @@ Scan:
     - script:
         interpreter: SHELL
         scripts:
-          - ERSENI_SCAN_TOKEN="${bamboo_erseni_scan_secret}" npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+          - ERSENI_SCAN_TOKEN="${bamboo_erseni_scan_secret}" npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high

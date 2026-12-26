@@ -142,6 +142,22 @@ test('a finished scan without a report exits 2, also in mode warn', async () => 
     });
 });
 
+test('a scan that opened no page exits 2, also in mode warn', async () => {
+    const unopened = report();
+    unopened.scores = { ...unopened.scores, pageLoaded: false, overall: null };
+
+    await withFake({ report: unopened, comparison: { comparable: false, incomparableReason: 'pageNotOpened', newFindings: [] } }, async (fake) => {
+        for (const mode of ['fail', 'warn']) {
+            const result = await ci(fake, ['--url', 'https://a.example/', '--mode', mode, '--format', 'json']);
+
+            assert.equal(result.code, EXIT_SCAN_ERROR, result.stdout + result.stderr);
+            const outcome = JSON.parse(result.stdout).results[0];
+            assert.equal(outcome.errorKind, 'pageNotOpened');
+            assert.match(outcome.error, /could not open any page/);
+        }
+    });
+});
+
 test('baseline none reads no comparison', async () => {
     await withFake({ report: report({ findings: [{ dimension: 'headers', code: 'security.a', severity: 'critical', title: 'A' }] }) }, async (fake) => {
         const result = await ci(fake, ['--url', 'https://a.example/', '--baseline', 'none', '--format', 'json']);

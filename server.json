@@ -8,12 +8,12 @@
         "url": "https://github.com/Erseni/scan-cli",
         "source": "github"
     },
-    "version": "0.1.2",
+    "version": "0.1.3",
     "packages": [
         {
             "registryType": "npm",
             "identifier": "@erseni/scan",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "runtimeHint": "npx",
             "transport": {
                 "type": "stdio"

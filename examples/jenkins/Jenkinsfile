@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('erseni scan') {
             steps {
-                sh 'npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high'
+                sh 'npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high'
             }
         }
     }

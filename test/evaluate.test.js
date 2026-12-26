@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEFAULTS } from '../lib/config.js';
-import { ComparisonUnavailable, FAILURE_FINDING, FAILURE_NO_BASELINE, FAILURE_SCORE, FAILURE_SCORE_UNMEASURED, ScanWithoutReport, evaluate } from '../lib/evaluate.js';
+import { ComparisonUnavailable, FAILURE_FINDING, FAILURE_NO_BASELINE, FAILURE_SCORE, FAILURE_SCORE_UNMEASURED, ScanWithoutOpenedPage, ScanWithoutReport, evaluate } from '../lib/evaluate.js';
 import { report } from './support/fake-scan.js';
 
 const config = (overrides = {}) => ({ ...DEFAULTS, urls: ['https://a.example/'], ...overrides });
@@ -131,6 +131,22 @@ test('a finished scan without a report is no pass but an error', () => {
         assert.throws(() => evaluate(config(), broken, comparison([])), ScanWithoutReport);
         assert.throws(() => evaluate(config({ baseline: 'none' }), broken, null), ScanWithoutReport);
     }
+});
+
+test('a scan that opened no page is no pass but an error, whatever it is compared with', () => {
+    const unopened = scan();
+    unopened.report.scores = { ...unopened.report.scores, pageLoaded: false, overall: null };
+
+    const comparisons = [comparison([], { comparable: false, incomparableReason: 'pageNotOpened' }), { comparison: null, comparisonUnavailable: 'noEarlierScanOfUrl' }];
+    for (const compared of comparisons) {
+        assert.throws(() => evaluate(config(), unopened, compared), ScanWithoutOpenedPage);
+    }
+    assert.throws(() => evaluate(config({ baseline: 'none' }), unopened, null), ScanWithoutOpenedPage);
+    assert.throws(() => evaluate(config({ minCategoryScores: { transport: 50 } }), unopened, comparison([])), ScanWithoutOpenedPage);
+
+    const opened = scan();
+    opened.report.scores = { ...opened.report.scores, pageLoaded: true };
+    assert.equal(evaluate(config(), opened, comparison([])).passed, true);
 });
 
 test('a new finding takes title and remediation from the finding of the report with its code', () => {

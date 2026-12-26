@@ -22,7 +22,7 @@ object ErseniScan : BuildType({
     steps {
         script {
             name = "erseni scan"
-            scriptContent = "npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high"
+            scriptContent = "npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high"
             dockerImage = "node:24-alpine"
         }
     }

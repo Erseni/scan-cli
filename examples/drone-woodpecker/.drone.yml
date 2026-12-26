@@ -9,4 +9,4 @@ steps:
       ERSENI_SCAN_TOKEN:
         from_secret: erseni_scan_token
     commands:
-      - npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+      - npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high

@@ -85,8 +85,9 @@ Options come from `.erseni-scan.json` in the working directory and from flags; a
 | `format` | `--format` | `text`, `json`, `github` (annotations) or `gitlab` (Code Quality report) |
 | `output` | `--output` | write the output to a file instead of stdout |
 
-Exit codes: `0` passed, `1` the check failed, `2` a scan failed, timed out or cannot be compared, `3` configuration or access
-error (missing token, plan without API access, invalid option or baseline). A scan that failed stays
+Exit codes: `0` passed, `1` the check failed, `2` a scan failed, timed out, opened no
+page of the website or cannot be compared, `3` configuration or access error (missing token, plan
+without API access, invalid option or baseline). A scan that failed stays
 exit `2` in mode `warn` too: only findings and scores are softened.
 
 ## Pipelines
@@ -158,7 +159,7 @@ pipeline {
     stages {
         stage('erseni scan') {
             steps {
-                sh 'npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high'
+                sh 'npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high'
             }
         }
     }
@@ -196,7 +197,7 @@ object ErseniScan : BuildType({
     steps {
         script {
             name = "erseni scan"
-            scriptContent = "npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high"
+            scriptContent = "npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high"
             dockerImage = "node:24-alpine"
         }
     }
@@ -222,7 +223,7 @@ pipelines:
       - step:
           name: erseni scan
           script:
-            - npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+            - npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 ```
 
 ### Azure DevOps
@@ -242,7 +243,7 @@ steps:
   - task: UseNode@1
     inputs:
       version: '24.x'
-  - script: npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+  - script: npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
     displayName: erseni scan
     env:
       ERSENI_SCAN_TOKEN: $(ERSENI_SCAN_TOKEN)
@@ -264,7 +265,7 @@ jobs:
     steps:
       - run:
           name: erseni scan
-          command: npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+          command: npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 
 workflows:
   scan:
@@ -284,7 +285,7 @@ node_js:
   - 24
 install: skip
 script:
-  - npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+  - npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 ```
 
 ### Buildkite
@@ -296,7 +297,7 @@ A Buildkite secret `ERSENI_SCAN_TOKEN`; the agent needs Node 20 or newer.
 ```yaml
 steps:
   - label: erseni scan
-    command: npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+    command: npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
     secrets:
       - ERSENI_SCAN_TOKEN
 ```
@@ -325,7 +326,7 @@ Scan:
     - script:
         interpreter: SHELL
         scripts:
-          - ERSENI_SCAN_TOKEN="${bamboo_erseni_scan_secret}" npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+          - ERSENI_SCAN_TOKEN="${bamboo_erseni_scan_secret}" npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 ```
 
 ### AWS CodeBuild
@@ -347,7 +348,7 @@ phases:
       nodejs: 24
   build:
     commands:
-      - npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+      - npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 ```
 
 ### Google Cloud Build
@@ -360,7 +361,7 @@ The Secret Manager secret `erseni-scan-token`; the Cloud Build service account n
 steps:
   - name: node:24
     entrypoint: npx
-    args: ['--yes', '@erseni/scan@0.1.2', 'ci', '--url', 'https://example.com/', '--baseline', 'previous', '--on-missing-baseline', 'warn', '--severity', 'high']
+    args: ['--yes', '@erseni/scan@0.1.3', 'ci', '--url', 'https://example.com/', '--baseline', 'previous', '--on-missing-baseline', 'warn', '--severity', 'high']
     secretEnv: ['ERSENI_SCAN_TOKEN']
 
 availableSecrets:
@@ -387,7 +388,7 @@ steps:
       ERSENI_SCAN_TOKEN:
         from_secret: erseni_scan_token
     commands:
-      - npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+      - npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 ```
 
 `.woodpecker.yaml`:
@@ -404,7 +405,7 @@ steps:
       ERSENI_SCAN_TOKEN:
         from_secret: erseni_scan_token
     commands:
-      - npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+      - npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 ```
 
 ### Any other CI
@@ -417,7 +418,7 @@ Run the script with `ERSENI_SCAN_TOKEN` from the secret store of your CI; its ex
 #!/bin/sh
 set -eu
 : "${ERSENI_SCAN_TOKEN:?Set ERSENI_SCAN_TOKEN from the secret store of your CI}"
-npx --yes @erseni/scan@0.1.2 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
+npx --yes @erseni/scan@0.1.3 ci --url https://example.com/ --baseline previous --on-missing-baseline warn --severity high
 ```
 ## Environment
 
